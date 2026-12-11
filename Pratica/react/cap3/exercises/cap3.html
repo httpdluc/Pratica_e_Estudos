@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Exercícios recomendado - Cap.3</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      // Exercício 3a, 3b, 3c, 3d, 3e, 3f
+      function ClickTmes(){
+        const [count, setCount] = React.useState(0)
+        
+        function increaseCount(){
+          setCount(count+1);
+        }
+        function reset(){
+          setCount(0);
+        }
+
+        
+        return(
+          <div>
+            <button onClick={increaseCount}>Clicked {count} {count ===1 ? 'time' : 'times'}</button>
+            <button onClick={increaseCount}>Clicked {count} {count ===1 ? 'time' : 'times'}</button>
+            <button onClick={reset}>Reset</button>
+          </div>
+        )
+      }
+      
+      // Exercício 3g e 3h
+      function Name(){
+        const [text, setText] = React.useState(''); 
+
+        function theText(event){
+          setText(event.target.value);
+        }
+
+        function reset() {
+          setText('');
+        }
+
+        return(
+          <div>
+            <input onChange={theText} type="text" placeholder='Type a name here' value={text}/>
+            <button onClick={reset}>Reset</button>
+            <p>{text}</p>
+          </div>
+        )
+      }
+
+      function App(){
+        return(
+          <>
+            <ClickTmes />
+            <br />
+            <Name />
+          </>          
+        )
+      }
+
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(App());
+    </script>
+  </body>
+</html>
